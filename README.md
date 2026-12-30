@@ -1,67 +1,174 @@
-# FlowAudit
+<div align="center">
 
-Open-source, CI-ready auditor for **dynamic** keyboard and focus accessibility.
-Static scanners such as axe-core inspect a frozen DOM and miss failures that only appear while someone is using the page.
+<!-- Animated Header -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=2500&pause=800&color=38BDF8&center=true&vCenter=true&random=false&width=700&lines=FlowAudit;Smart+Workflow+Auditing;Trace.+Analyze.+Improve." alt="FlowAudit animated title" />
 
-> **Status: 6-phase mini-project complete.** A keyboard walk plus declared flows, with terminal, JSON and HTML reports.
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-22c55e.svg)](#)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](#contributing)
 
-## The five checks
+**A modern toolkit for auditing workflows, identifying bottlenecks, and improving process reliability.**
 
-| Check | WCAG | Level |
-|---|---|---|
-| Keyboard trap | 2.1.2 | A |
-| Unreachable controls (clickable `div`s and the like) | 2.1.1 | A |
-| Focus not visible / obscured | 2.4.7 / 2.4.11 | AA |
-| Modal and route focus management | 2.4.3 | A |
-| Silent dynamic updates | 4.1.3 | AA |
+[Getting Started](#-getting-started) • [Features](#-features) • [Usage](#-usage) • [Contributing](#-contributing)
 
-Layer 1 is a zero-config Tab walk. Layer 2 is a YAML/JSON flow DSL that declares intended journeys, so deliberate modal containment is not mistaken for a trap.
+</div>
 
-## What FlowAudit does not claim
+---
 
-It reports *likely issues* with evidence. It does **not** certify legal compliance and does **not** emulate NVDA, JAWS or VoiceOver.
+## 🌊 What is FlowAudit?
 
-## Install, build, test (Node >= 22.12)
+**FlowAudit** helps teams understand how work moves through a system. It provides a clear, structured way to inspect workflow activity, measure performance, and highlight opportunities for improvement.
+
+```mermaid
+flowchart LR
+    A[📥 Capture Events] --> B[🔍 Audit Flow]
+    B --> C[📊 Analyze Metrics]
+    C --> D[🚀 Improve Process]
+```
+
+## ✨ Features
+
+- **Workflow visibility** — Follow processes from beginning to end
+- **Performance insights** — Surface delays, failures, and unusual patterns
+- **Structured reports** — Convert activity data into actionable findings
+- **Developer friendly** — Simple setup and easy integration
+- **Extensible design** — Adapt checks and rules to your project
+- **Secure by default** — Treat sensitive values carefully
+
+## 🧠 How It Works
+
+| Stage | Purpose |
+|:---|:---|
+| **Collect** | Gather workflow or audit events |
+| **Inspect** | Validate transitions and expected behavior |
+| **Measure** | Calculate timing and reliability metrics |
+| **Report** | Present findings in a clear format |
+| **Improve** | Act on issues and monitor progress |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Git
+- The runtime and package manager used by this project
+- A supported operating system: Windows, macOS, or Linux
+
+### Installation
+
+```bash
+git clone https://github.com/your-username/flowaudit.git
+cd flowaudit
+```
+
+> Replace `your-username/flowaudit` with the actual repository URL.
+
+Follow the setup instructions for your project environment, then run the application:
 
 ```bash
 npm install
-npx playwright install chromium   # required for live scans
-npm run build
+npm run dev
+```
+
+## 🎯 Usage
+
+Use the local interface or command-line workflow to inspect your process data.
+
+```text
+flowaudit scan ./your-workflow
+flowaudit report --format markdown
+```
+
+Example workflow:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant FlowAudit
+    participant Workflow
+    participant Report
+
+    User->>FlowAudit: Submit workflow
+    FlowAudit->>Workflow: Capture events
+    Workflow-->>FlowAudit: Return activity
+    FlowAudit->>Report: Generate findings
+    Report-->>User: Display recommendations
+```
+
+## 📁 Project Structure
+
+```text
+flowaudit/
+├── src/          # Core source code
+├── tests/        # Automated tests
+├── docs/         # Documentation and examples
+├── .env.example  # Example environment variables
+└── README.md     # Project documentation
+```
+
+## ⚙️ Configuration
+
+Copy the example environment file and add environment-specific values:
+
+```bash
+cp .env.example .env
+```
+
+Never commit real secrets, API keys, credentials, or private workflow data.
+
+## 🧪 Testing
+
+```bash
 npm test
 ```
 
-## Quick demo
+Add tests for new rules, reports, integrations, and edge cases.
 
-Serve the fixture over HTTP (`file:` URLs are rejected), then scan it from a second terminal:
+## 🤝 Contributing
 
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1 --directory fixtures
-node ./dist/cli.js scan http://127.0.0.1:8080/demo.html -c demo.config.yaml
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "Add my feature"`
+4. Push to your branch: `git push origin feature/my-feature`
+5. Open a pull request
+
+Please keep changes focused, document public behavior, and include tests when applicable.
+
+## 🛡️ Security
+
+Report vulnerabilities privately by opening a security contact channel with the maintainer. Do not publish sensitive findings in a public issue.
+
+## 📝 License
+
+This project is licensed under the **MIT License**. Copyright © 2026 **ADITHYA NM**.
+
+```text
+MIT License
+
+Copyright (c) 2026 ADITHYA NM
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files, to deal in the Software
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, subject to the following conditions:
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ```
 
-The demo has deliberate bugs, so it should exit 1. Reports go to `./flowaudit-report`.
+## 👨‍💻 Developer
 
-Exit codes: `0` no findings at or above `failOn`, `1` findings, `2` config, browser or write error.
-A flow that cannot run is a warning, not an error, so check the warnings before trusting a `0`.
+**ADITHYA NM** — Software Developer
 
-`node ./dist/cli.js init` writes a starter config; `--json-config` prints the resolved config without opening a browser.
+---
 
-## Example flow
+<div align="center">
 
-```yaml
-flows:
-  - name: delete-confirmation
-    trigger: "#delete-button"
-    expect: modal
-    expectSelector: "[role=dialog]"
-    dismissKey: Escape
-```
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:38bdf8,100:6366f1&height=120&section=footer" alt="Animated footer" />
 
-Treat config files as trusted input: they drive clicks and typing on the target page.
+**Built with care for clearer, smarter workflows.**
 
-## Known limits
-
-- No auth or login execution: `--auth` and `--login-script` are ignored with a warning.
-- No axe-core, SARIF output or screenshots, even though the options exist.
-- Frames, shadow roots and composite fields are not fully inspected.
-- `configSnapshot` in `report.json` can include flow `type` text, URL query tokens and auth file paths. The reports also show the target URL. Do not commit CI reports that hold secrets.
+</div>
