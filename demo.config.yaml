@@ -1,0 +1,31 @@
+# Demo audit of fixtures/demo.html.
+# targetUrl is passed on the CLI, from a local HTTP server.
+formats: [terminal, json, html]
+outputDir: "./flowaudit-report"
+failOn: serious
+
+flows:
+  - name: Broken modal
+    trigger: "#open-bad-modal"
+    expect: modal
+    expectSelector: "#bad-modal"
+    dismissKey: Escape
+
+  - name: Working modal
+    trigger: "#good-modal-trigger"
+    expect: modal
+    expectSelector: "#good-modal"
+    dismissKey: Escape
+
+  - name: Silent save toast
+    trigger: "#silent-save"
+    expect: status-update
+
+  - name: Silent error message
+    trigger: "#silent-error"
+    expect: status-update
+
+  - name: Working live region save
+    trigger: "#good-save"
+    expect: status-update
+    expectSelector: "#good-live-region"

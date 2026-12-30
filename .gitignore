@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.flowaudit/
+*.log
+.DS_Store
+Thumbs.db
+*.zip
+flowaudit-report/
